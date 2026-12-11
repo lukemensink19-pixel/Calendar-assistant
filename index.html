@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Luke's" />
+  <meta name="application-name" content="Luke's" />
+  <meta name="description" content="Luke's calendar, homework and voice assistant." />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Luke's Calendar</title>
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-1320x2868.jpg" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-1206x2622.jpg" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-1260x2736.jpg" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-1290x2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-1179x2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-1284x2778.jpg" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-1170x2532.jpg" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-1125x2436.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-828x1792.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+  <link rel="apple-touch-startup-image" href="images/splash/launch-750x1334.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- meadow backdrop -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="sun" aria-hidden="true"></div>
+
+
+  <div class="app">
+    <header class="top">
+      <div class="hello">
+        <h1 id="greeting">Good morning, Luke</h1>
+        <p id="todayLine" class="today-line"></p>
+      </div>
+      <div class="top-right">
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" class="tab" id="tab-calendar" aria-selected="true" aria-controls="view-calendar">Calendar</button>
+        <button role="tab" class="tab" id="tab-homework" aria-selected="false" aria-controls="view-homework">
+          Homework <span class="count" id="hwCount"></span>
+        </button>
+        <span class="tab-slider" aria-hidden="true"></span>
+      </nav>
+      <button class="icon-btn glass-btn" id="settingsBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+    </header>
+
+    <!-- at a glance -->
+    <section class="glance">
+      <button class="glass next-card" id="nextCard">
+        <span class="next-label">Up next</span>
+        <span class="next-title" id="nextTitle">Nothing scheduled</span>
+        <span class="next-when" id="nextWhen">Enjoy the free time</span>
+      </button>
+      <button class="glass ring-card" id="ringCard" aria-label="Homework progress this week">
+        <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
+          <circle class="ring-track" cx="22" cy="22" r="18" />
+          <circle class="ring-fill" id="ringFill" cx="22" cy="22" r="18" pathLength="100" />
+        </svg>
+        <span class="ring-text"><strong id="ringPct">0%</strong><small id="ringSub">homework this week</small></span>
+      </button>
+    </section>
+
+    <!-- CALENDAR -->
+    <main id="view-calendar" class="view" role="tabpanel" aria-labelledby="tab-calendar">
+      <section class="glass month-panel">
+        <div class="month-head">
+          <h2 id="monthTitle"></h2>
+          <div class="month-nav">
+            <button class="icon-btn" id="prevMonth" aria-label="Previous month">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button class="pill-btn" id="todayBtn">Today</button>
+            <button class="icon-btn" id="nextMonth" aria-label="Next month">
+              <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="weekdays" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="grid" id="monthGrid" role="grid"></div>
+      </section>
+
+      <aside class="glass day-panel">
+        <div class="day-head">
+          <div>
+            <p class="day-weekday" id="dayWeekday"></p>
+            <h2 class="day-date" id="dayDate"></h2>
+          </div>
+          <button class="pill-btn solid" id="addEventBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg> Event
+          </button>
+        </div>
+        <div id="dayList" class="day-list"></div>
+      </aside>
+    </main>
+
+    <!-- HOMEWORK -->
+    <main id="view-homework" class="view" role="tabpanel" aria-labelledby="tab-homework" hidden>
+      <section class="glass hw-panel">
+        <form class="hw-add" id="hwForm" autocomplete="off">
+          <input id="hwTitle" class="field grow" placeholder="Add homework, e.g. Read chapter 7" aria-label="Homework title" required />
+          <input id="hwSubject" class="field" placeholder="Subject" aria-label="Subject" list="subjectList" />
+          <datalist id="subjectList"></datalist>
+          <input id="hwDue" class="field" type="date" aria-label="Due date" required />
+          <button class="pill-btn solid" type="submit">Add</button>
+        </form>
+        <div class="hw-view" role="group" aria-label="Organise homework">
+          <button type="button" data-view="class" aria-pressed="true">By class</button>
+          <button type="button" data-view="due" aria-pressed="false">By due date</button>
+        </div>
+        <div id="hwList" class="hw-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- the pebble: voice assistant button -->
+  <button id="micBtn" class="pebble" aria-label="Talk to your assistant (press M)">
+    <span class="ripple r1"></span><span class="ripple r2"></span>
+    <svg viewBox="0 0 24 24" class="mic-icon"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>
+  </button>
+
+  <!-- assistant sheet -->
+  <section id="sheet" class="sheet glass" aria-live="polite" hidden>
+    <div class="sheet-top">
+      <span class="status" id="sheetStatus">Listening…</span>
+      <div class="sheet-tools">
+        <button class="icon-btn" id="speakToggle" aria-pressed="true" aria-label="Read replies aloud">
+          <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 0 1 0 7" /></svg>
+        </button>
+        <button class="icon-btn" id="sheetClose" aria-label="Close assistant">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="transcript" id="transcript"></p>
+    <div class="shimmer" id="shimmer" aria-hidden="true" hidden><i></i><i></i></div>
+    <p class="reply" id="reply"></p>
+    <ul class="changes" id="changes"></ul>
+    <p class="hint" id="hint"></p>
+    <div class="suggest" id="suggest">
+      <button type="button" class="chip-btn">What’s due tomorrow?</button>
+      <button type="button" class="chip-btn">Am I free Saturday?</button>
+      <button type="button" class="chip-btn">Plan my week</button>
+      <button type="button" class="chip-btn">Mark my math homework done</button>
+    </div>
+    <form class="ask" id="askForm" autocomplete="off">
+      <input id="askInput" class="field grow" placeholder="Or type it: 'Essay due Monday, dentist Thursday 3pm'" aria-label="Type to the assistant" />
+      <button class="pill-btn solid" type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- event dialog -->
+  <dialog id="eventDialog" class="glass dialog">
+    <form id="eventForm">
+      <h3 id="eventDialogTitle">New event</h3>
+      <label>Title<input id="evTitle" class="field" required /></label>
+      <label>Date<input id="evDate" class="field" type="date" required /></label>
+      <div class="row">
+        <label>Starts<input id="evStart" class="field" type="time" /></label>
+        <label>Ends<input id="evEnd" class="field" type="time" /></label>
+      </div>
+      <label>Notes<textarea id="evNotes" class="field" rows="2"></textarea></label>
+      <div class="dialog-actions">
+        <button type="button" class="pill-btn danger" id="evDelete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="pill-btn" id="evCancel">Cancel</button>
+        <button type="submit" class="pill-btn solid" value="save">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="glass dialog">
+    <form id="settingsForm">
+      <h3>Settings</h3>
+      <label>Claude API key (optional)
+        <input id="apiKey" class="field" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." />
+      </label>
+      <p class="fine">Shortcuts on a Mac: <kbd>M</kbd> talk, <kbd>N</kbd> new event, <kbd>T</kbd> today, <kbd>←</kbd> <kbd>→</kbd> months, <kbd>1</kbd> <kbd>2</kbd> tabs. On a phone, swipe the calendar to change months.</p>
+      <p class="fine">The assistant works without a key: it adds homework and events, checks things off and answers questions like "what's due tomorrow?". A Claude key from console.anthropic.com makes it understand anything you say, for a fraction of a cent per request. Your key and your calendar stay on this device.</p>
+      <section class="sgy" aria-labelledby="sgyTitle">
+        <h4 id="sgyTitle">Schoology</h4>
+        <p class="fine" id="sgyStatus">Not connected.</p>
+        <div class="row">
+          <button type="button" class="pill-btn solid" id="sgySignIn" disabled>Sign in with Schoology</button>
+          <button type="button" class="pill-btn" id="sgySync" hidden>Sync now</button>
+          <button type="button" class="pill-btn" id="sgyDisconnect" hidden>Disconnect</button>
+        </div>
+        <p class="fine" id="sgyNote"></p>
+        <label>Or paste your Schoology calendar link
+          <input id="sgyFeed" class="field" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="webcal://…schoology.com/…" />
+        </label>
+        <label>Relay address
+          <input id="sgyRelay" class="field" type="text" inputmode="url" autocomplete="off" spellcheck="false" />
+        </label>
+      </section>
+      <section class="sgy" aria-labelledby="pushTitle">
+        <h4 id="pushTitle">Morning briefing</h4>
+        <p class="fine">Every day at 10am: what's on and what's due. On Sundays: a recap of last week and the week ahead.</p>
+        <p class="fine" id="pushStatus"></p>
+        <div class="row">
+          <button type="button" class="pill-btn solid" id="pushOn">Turn on 10am briefings</button>
+          <button type="button" class="pill-btn" id="pushTest" hidden>Send one now</button>
+          <button type="button" class="pill-btn" id="pushOff" hidden>Turn off</button>
+        </div>
+        <div class="row">
+          <button type="button" class="pill-btn" id="previewDaily">See today's briefing</button>
+          <button type="button" class="pill-btn" id="previewWeekly">See the weekly one</button>
+        </div>
+      </section>
+      <div class="row backup">
+        <button type="button" class="pill-btn" id="exportBtn">Copy backup</button>
+        <button type="button" class="pill-btn" id="importBtn">Restore backup</button>
+      </div>
+      <textarea id="backupBox" class="field" rows="3" placeholder="Paste a backup here, then press Restore backup" hidden></textarea>
+      <div class="dialog-actions">
+        <span class="spacer"></span>
+        <button type="button" class="pill-btn" id="settingsCancel">Close</button>
+        <button type="submit" class="pill-btn solid">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="briefDialog" class="glass dialog brief" aria-labelledby="briefTitle">
+    <div class="brief-inner">
+      <p class="brief-kind" id="briefKind">Morning briefing</p>
+      <h3 id="briefTitle"></h3>
+      <p class="brief-body" id="briefBody"></p>
+      <div class="brief-sections" id="briefSections"></div>
+      <div class="dialog-actions">
+        <button type="button" class="pill-btn" id="briefSpeak">Read it to me</button>
+        <span class="spacer"></span>
+        <button type="button" class="pill-btn solid" id="briefClose">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="briefing.js"></script>
+  <script src="local-assistant.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
