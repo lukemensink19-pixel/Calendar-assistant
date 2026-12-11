@@ -937,8 +937,13 @@ function parseICS(text) {
     const link = e.URL || "", id = e.UID || "";
     const tag = `${link} ${id}`;
     const isEvent = /event/i.test(tag) && !/assignment|assessment|discussion/i.test(tag);
-    return { id: "sgy-f-" + (id || raw + (e.SUMMARY || "")), title: e.SUMMARY || "Untitled", course: e.CATEGORIES || null,
-      due: date, time, url: /^https:/.test(link) ? link : null, kind: isEvent ? "event" : "homework" };
+    // Schoology feeds carry no class name, but some teachers write "AP Business : Notes"
+    let title = e.SUMMARY || "Untitled", course = e.CATEGORIES || null;
+    const pre = title.match(/^(.{2,40}?)\s+:\s+(.+)$/);
+    if (!course && pre) { course = pre[1].trim(); title = pre[2].trim(); }
+    const url = link.replace(/^http:/i, "https:");
+    return { id: "sgy-f-" + (id || raw + (e.SUMMARY || "")), title, course,
+      due: date, time, url: /^https:/.test(url) ? url : null, kind: isEvent ? "event" : "homework" };
   }).filter((x) => x.due);
 }
 
