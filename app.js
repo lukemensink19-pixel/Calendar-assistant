@@ -982,7 +982,8 @@ function syncSchoology({ quiet = false } = {}) {
   if (syncing) return syncing;
   if (!sgyConnected()) return Promise.resolve();
   const base = relayBase();
-  if (!base) { if (!quiet) toast("Add the relay address in Settings first."); return Promise.resolve(); }
+  // with only a calendar link and no relay, read the locked copy GitHub saves every hour
+  if (!base && store.get(SGY_PASS) && !store.get(SGY_FEED)) { if (!quiet) toast("Sign-in needs the relay. Use the iCal link instead."); return Promise.resolve(); }
   syncing = (async () => {
     setSgyStatus("Syncing with Schoology…");
     try {
@@ -994,22 +995,40 @@ function syncSchoology({ quiet = false } = {}) {
         if (!res.ok) throw new Error(data.error || "Couldn't reach Schoology. Try again in a minute.");
         items = (data.items || []).map((i) => ({ ...i, kind: "homework" }));
       } else {
-        const res = await fetch(`${base}/feed?url=${encodeURIComponent(store.get(SGY_FEED))}`);
-        if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Couldn't read the calendar link.");
+        let text;
+        if (base) {
+          const res = await fetch(`${base}/feed?url=${encodeURIComponent(store.get(SGY_FEED))}`);
+          if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Couldn't read the calendar link.");
+          text = await res.text();
+        } else text = await readLockedFeed(store.get(SGY_FEED));
         const from = iso(addDays(new Date(), -14)), to = iso(addDays(new Date(), 150));
-        items = parseICS(await res.text()).filter((i) => i.due >= from && i.due <= to);
+        items = parseICS(text).filter((i) => i.due >= from && i.due <= to);
       }
       const r = mergeSchoology(items);
       store.set(SGY_SYNCED, String(Date.now()));
       setSgyStatus();
       if (!quiet || r.added) toast(r.added ? `Added ${r.added} from Schoology` : "Schoology is up to date");
     } catch (err) {
-      const msg = err instanceof TypeError ? "Can't reach the relay. Check the relay address in Settings." : err.message;
+      const msg = err instanceof TypeError ? (base ? "Can't reach the relay. Check the relay address in Settings." : "No internet connection. Try again in a minute.") : err.message;
       setSgyStatus(msg);
       if (!quiet) toast(msg);
     } finally { syncing = null; }
   })();
   return syncing;
+}
+
+// sgy-feed.json: the calendar GitHub fetches hourly, locked with a key made from the iCal link
+async function readLockedFeed(link) {
+  const res = await fetch("sgy-feed.json", { cache: "no-store" });
+  if (res.status === 404) throw new Error("GitHub hasn't fetched your Schoology calendar yet. Give it up to an hour.");
+  if (!res.ok) throw new Error("Couldn't load the Schoology copy. Try again in a minute.");
+  const box = await res.json();
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const raw = new TextEncoder().encode(link.trim().replace(/^webcal:/i, "https:"));
+  const key = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", raw), "AES-GCM", false, ["decrypt"]);
+  try {
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, key, b64(box.data)));
+  } catch { throw new Error("This iCal link doesn't match the one saved on GitHub. Paste the same link in both places."); }
 }
 
 function setSgyStatus(msg) {
